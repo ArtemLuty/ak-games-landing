@@ -1,178 +1,174 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { Player } from "@/components/player";
+import { Chevron, Device, Go, Icon, stateLabel, toneVars } from "@/components/ui";
 import { asset, projects, siteUrl } from "@/data/site";
-import { ProjectArt } from "@/components/project-art";
-import { Arrow } from "@/components/icons";
-import { CollaborationCTA } from "@/components/collaboration-cta";
-import { GameplayVideo } from "@/components/gameplay-video";
+
+/** Addresses from the previous site that may be linked elsewhere. */
+const moved: Record<string, string> = {
+  clinicflow: "kliniq",
+  "freedom-player": "freely",
+};
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return [...projects.map((p) => p.slug), ...Object.keys(moved)].map(
+    (slug) => ({ slug }),
+  );
 }
+
 export function generateMetadata({
   params,
 }: {
   params: { slug: string };
 }): Metadata {
-  const p = projects.find((p) => p.slug === params.slug);
+  const slug = moved[params.slug] ?? params.slug;
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) return {};
+  const image = `${siteUrl}${p.hero?.src ?? p.icon}`;
   return {
-    title: p?.title ?? "Project",
-    description: p?.description,
-    alternates: { canonical: `/projects/${params.slug}/` },
+    title: p.title,
+    description: p.description,
+    alternates: { canonical: `/projects/${slug}/` },
     openGraph: {
-      title: p?.title,
-      description: p?.description,
-      url: `${siteUrl}/projects/${params.slug}/`,
-      type: "website",
-      images: [
-        {
-          url: `${siteUrl}${p?.image ?? p?.icon ?? "/projects/hollow-cover.jpg"}`,
-        },
-      ],
+      title: p.title,
+      description: p.description,
+      url: `/projects/${slug}/`,
+      images: [image],
     },
   };
 }
+
 export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const p = projects.find((p) => p.slug === params.slug);
-  if (!p) notFound();
-  const portraitScreenshots =
-    p.visual === "phones" || p.screenshotFormat === "portrait";
+  if (moved[params.slug]) redirect(`/projects/${moved[params.slug]}/`);
+  const at = projects.findIndex((p) => p.slug === params.slug);
+  if (at < 0) notFound();
+  const p = projects[at];
+  const others = [1, 2, 3, 4, 5]
+    .map((n) => projects[(at + n) % projects.length])
+    .filter((o) => o.icon)
+    .slice(0, 4);
+  const front = p.shots.slice(0, 3);
+
   return (
-    <>
-      <section className="detail-intro container-shell">
-        <Link href="/projects" className="text-link back-link">
-          ← All projects
-        </Link>
-        <div className="detail-title">
-          <div>
-            <p className="eyebrow">
-              {p.category} / {p.status}
-            </p>
-            <h1>{p.title}</h1>
-            <p>{p.tagline}</p>
-          </div>
-          <div className="detail-actions">
-            {p.appStore && (
-              <a
-                className="button button-primary"
-                href={p.appStore}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View on App Store <Arrow diagonal />
-              </a>
-            )}
-            {p.github && (
-              <a
-                className="button button-secondary"
-                href={p.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Source on GitHub <Arrow diagonal />
-              </a>
-            )}
-            {!p.appStore && (
-              <Link
-                className="button button-primary"
-                href={`/contact?project=${encodeURIComponent(p.title)}`}
-              >
-                Discuss a similar project <Arrow diagonal />
-              </Link>
-            )}
-          </div>
-        </div>
-        {p.releaseNote && (
-          <p
-            className={`release-note ${p.status === "Live in clinics" ? "live-note" : ""}`}
-          >
-            <span className="availability-dot" />
-            {p.releaseNote}
-          </p>
+    <article style={toneVars(p)} className={`page p-${p.slug}`}>
+      <header className={`top${p.hero ? " pictured" : ""}`} data-dark>
+        {p.hero && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            className="tile-bg"
+            src={asset(p.hero.src)}
+            alt={p.hero.alt}
+            fetchPriority="high"
+            style={{ objectPosition: p.hero.position }}
+          />
         )}
-        <div className="detail-art">
-          <ProjectArt project={p} priority />
+        <div className="top-copy">
+          <Icon p={p} size={88} />
+          <h1>{p.title}</h1>
+          <p>{p.tagline}</p>
+          <div className="acts">
+            {p.appStore ? (
+              <Go className="btn" href={p.appStore}>
+                Get it on the App Store
+              </Go>
+            ) : (
+              <span className="state">{stateLabel(p)}</span>
+            )}
+            {p.site && (
+              <Go className="more" href={p.site.href}>
+                {p.site.label}
+                <Chevron />
+              </Go>
+            )}
+            {p.video && (
+              <a className="more" href="#gameplay">
+                Watch gameplay
+                <Chevron />
+              </a>
+            )}
+          </div>
         </div>
-      </section>
-      <section className="container-shell detail-overview">
-        <div>
-          <p className="eyebrow">THE IDEA</p>
-          <h2>{p.tagline}</h2>
-        </div>
-        <div>
-          <p className="overview-copy">{p.overview}</p>
-          <div className="tags">
-            {p.tech.map((t) => (
-              <span key={t}>{t}</span>
+        {!p.hero && (
+          <div className={`top-art c${front.length} of-${front[0].kind}`}>
+            {front.map((s) => (
+              <Device key={s.src} shot={s} eager />
             ))}
           </div>
-          {p.slug === "hollow" && (
-            <div className="tags">
-              <Link className="text-link" href="/hollow/support">
-                Game support ↗
-              </Link>
-              <Link className="text-link" href="/hollow/privacy">
-                Game privacy ↗
-              </Link>
-            </div>
-          )}
-          <h3>Inside the experience</h3>
-          <ul className="feature-list">
-            {p.features.map((f) => (
-              <li key={f}>
-                <span>↗</span>
-                {f}
-              </li>
-            ))}
-          </ul>
+        )}
+      </header>
+
+      <section className="about">
+        <div className="about-text">
+          {p.overview.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
         </div>
+        <dl>
+          {p.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
+
+      {(p.hero || p.shots.length > 3) && (
+        <section className="reel" aria-label={`${p.title} screenshots`}>
+          <div className={`reel-track of-${p.shots[0].kind}`} tabIndex={0}>
+            {p.shots.map((s) => (
+              <Device key={s.src} shot={s} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="points" aria-label="Highlights">
+        {p.features.map((f) => (
+          <div key={f.title}>
+            <h2>{f.title}</h2>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </section>
+
       {p.video && (
-        <section
-          className="container-shell detail-gameplay"
-          aria-labelledby="detail-gameplay-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">SEE IT IN MOTION</p>
-              <h2 id="detail-gameplay-heading">A moment in this world.</h2>
-            </div>
-            <span className="eyebrow">
-              {p.slug === "ashveil"
-                ? "DEVELOPMENT FOOTAGE"
-                : "GAMEPLAY EXCERPT"}
-            </span>
-          </div>
-          <GameplayVideo key={p.slug} project={p} />
+        <section className="motion" id="gameplay" data-dark>
+          <Player project={p} />
         </section>
       )}
-      {p.screenshots && (
-        <section className="container-shell screenshots-section">
-          <p className="eyebrow">
-            A CLOSER LOOK /{" "}
-            {p.status === "Released"
-              ? "APP STORE SCREENSHOTS"
-              : p.slug === "hollow" || p.slug === "afterself"
-                ? "GAMEPLAY SCREENSHOTS"
-                : "DEVELOPMENT BUILD"}
-          </p>
-          <div
-            className={`screenshot-gallery ${portraitScreenshots ? "portrait-gallery" : ""}`}
-          >
-            {p.screenshots.map((s, i) => (
-              <Image
-                key={s}
-                src={asset(s)}
-                alt={`${p.title} ${p.visual === "phones" ? "app" : "gameplay"} screenshot ${i + 1}`}
-                width={portraitScreenshots ? 646 : 1600}
-                height={portraitScreenshots ? 1400 : 900}
-              />
-            ))}
-          </div>
-        </section>
+
+      {(p.support || p.privacy) && (
+        <p className="help">
+          {p.support && (
+            <Go className="more" href={p.support}>
+              Support
+              <Chevron />
+            </Go>
+          )}
+          {p.privacy && (
+            <Go className="more" href={p.privacy}>
+              Privacy policy
+              <Chevron />
+            </Go>
+          )}
+        </p>
       )}
-      <CollaborationCTA />
-    </>
+
+      <nav className="shelf small" aria-label="More from the studio">
+        <h2>More from the studio</h2>
+        <ul>
+          {others.map((o) => (
+            <li key={o.slug}>
+              <Link href={`/projects/${o.slug}/`}>
+                <Icon p={o} size={120} />
+                {o.short ?? o.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
   );
 }

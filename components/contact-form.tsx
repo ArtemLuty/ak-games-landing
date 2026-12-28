@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { contactDetails } from "@/data/site";
-import { Arrow } from "./icons";
 export function ContactForm() {
   const [kind, setKind] = useState("Mobile app");
   const [draft, setDraft] = useState("");
@@ -38,8 +37,8 @@ export function ContactForm() {
       onChange={() => setDraft("")}
     >
       <fieldset>
-        <legend>What are you thinking about?</legend>
-        <div className="inquiry-types">
+        <legend>What do you need?</legend>
+        <div className="picks">
           {["Mobile app", "Game", "MVP / web tool", "Something else"].map(
             (t) => (
               <label key={t} className={kind === t ? "selected" : ""}>
@@ -68,7 +67,7 @@ export function ContactForm() {
         />
       </label>
       <label className="form-label" htmlFor="idea">
-        A little about your idea
+        Your idea
         <textarea
           id="idea"
           name="idea"
@@ -87,8 +86,8 @@ export function ContactForm() {
           <option>Just exploring for now</option>
         </select>
       </label>
-      <button type="submit" className="button button-primary">
-        Prepare email <Arrow diagonal />
+      <button type="submit" className="btn">
+        Prepare email
       </button>
       <p className="form-note">
         Prepares a message here. You review it, then send it from your email
@@ -105,13 +104,13 @@ export function ContactForm() {
             .
           </p>
           <a
-            className="button button-secondary"
+            className="btn"
             href={`mailto:${contactDetails.email}?subject=${encodeURIComponent(`Project inquiry — ${kind}`)}&body=${encodeURIComponent(draft)}`}
           >
-            Open email app <Arrow diagonal />
+            Open email app
           </a>
-          <button type="button" onClick={copy} className="text-link">
-            Copy message ↗
+          <button type="button" onClick={copy} className="more">
+            Copy message
           </button>
           <p role="status">{copyStatus}</p>
           <details open>

@@ -34,15 +34,19 @@ Both deployments identify the Cloudflare URL as canonical. Pushing to GitHub upd
 
 ## Content
 
-- `data/site.ts`: project details, release states, store links and contact information.
-- `public/projects/`: locally hosted product images and optimized gameplay videos.
-- `docs/content-sources.md`: release verification and asset provenance.
-- `app/projects/[slug]/`: statically generated project detail pages.
+- `data/site.ts`: every project's text, colours, pictures, facts and store links, plus contact details.
+- `public/media/<project>/`: pictures, icons and optimized gameplay videos.
+- `docs/content-sources.md`: where each fact and picture comes from.
+- `app/projects/[slug]/`: project pages. Old addresses are listed there in `moved`.
+- `app/hollow/` and `app/hollow2/`: support and privacy pages the App Store links to. Do not rename them.
 
-The catalogue provides category filtering and text search. The contact form prepares an email in the visitor’s email application; it does not imply that a message has been sent and includes a copyable draft fallback. There is no submission backend or analytics integration.
+## Design
 
-The website supports keyboard navigation, visible focus states, a skip link, reduced motion, mobile navigation, route metadata, a sitemap and robots.txt. Existing privacy policy wording is retained apart from the AK Studio brand name.
+Plain CSS in `app/globals.css`, one typeface (Geologica). Each project has its own ground, ink and button colour in `data/site.ts`, and the tile, page and feature blocks are drawn from those.
 
-HOLLOW and ASHVEIL each have separate screenshots and a gameplay video, both on the homepage showcase and their own project page. Videos start muted when visible, pause offscreen, respect manual pause, and do not autoplay with reduced motion or data saving enabled. Native controls, a keyboard-accessible play/pause button and text descriptions remain available. No third-party video embed or tracking is used.
+- `components/lantern.tsx`: the first screen. A light follows the pointer or finger.
+- `components/worlds.tsx`: five HOLLOW II places that open one over another as the page scrolls.
+- `components/live-phone.tsx`: a gameplay video inside a phone.
+- `components/header.tsx`: the bar takes the ink of any section marked `data-dark`.
 
-AFTERSELF appears in the homepage's latest-project spotlight, the catalogue and its own detail page, with a portrait gameplay video and two real screenshots. Its App Store submission is distinguished from a public release; add a download link only after confirming the live listing.
+Videos start muted, pause offscreen, and stay still with reduced motion or data saving. The contact form prepares an email in the visitor's own mail app; nothing is sent to a server. There is no analytics.

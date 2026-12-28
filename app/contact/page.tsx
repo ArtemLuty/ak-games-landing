@@ -1,62 +1,35 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { Chevron, Go } from "@/components/ui";
 import { contactDetails } from "@/data/site";
-import { Arrow } from "@/components/icons";
+
 export const metadata: Metadata = {
-  title: "Let’s build something",
+  title: "Contact",
   description:
-    "Work directly with Artem Kolesnikov on a mobile app, game or product MVP. Tell me what you have in mind.",
+    "Write to Artem Kolesnikov at AK Studio about a mobile app, a game or a tool for your team.",
   alternates: { canonical: "/contact/" },
 };
 export default function ContactPage() {
   return (
-    <section className="contact-page container-shell">
-      <div className="contact-copy">
-        <p className="eyebrow">LET’S MAKE SOMETHING GOOD</p>
-        <h1>
-          Your idea.
-          <br />
-          Our next
-          <br />
-          <span className="accent">chapter.</span>
-        </h1>
+    <section className="contact">
+      <div>
+        <h1>Tell me what you want to make.</h1>
         <p>
-          You don’t need a perfect brief. A problem, a rough idea, or a product
-          you want to improve is a good place to start.
+          A rough idea is enough to start. Say what it should do and who it is
+          for, and we’ll work out the first step together.
         </p>
-        <a className="contact-email" href={`mailto:${contactDetails.email}`}>
+        <a className="mail" href={`mailto:${contactDetails.email}`}>
           {contactDetails.email}
-          <Arrow diagonal />
         </a>
-        <div className="contact-social">
-          <a
-            href={contactDetails.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn ↗
-          </a>
-          <a
-            href={contactDetails.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub ↗
-          </a>
-        </div>
-        <div className="next-steps">
-          <p className="eyebrow">A SIMPLE START</p>
-          <ol>
-            <li>
-              <span>01</span>Tell me what you have in mind.
-            </li>
-            <li>
-              <span>02</span>We discuss the scope and what matters most.
-            </li>
-            <li>
-              <span>03</span>Agree on a practical next step.
-            </li>
-          </ol>
+        <div className="acts">
+          <Go className="more" href={contactDetails.linkedin}>
+            LinkedIn
+            <Chevron />
+          </Go>
+          <Go className="more" href={contactDetails.github}>
+            GitHub
+            <Chevron />
+          </Go>
         </div>
       </div>
       <ContactForm />

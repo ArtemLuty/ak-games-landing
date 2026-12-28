@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/hollow/privacy",
     "/hollow/support",
+    "/hollow2/privacy",
+    "/hollow2/support",
     ...projects.map((p) => `/projects/${p.slug}`),
   ].map((path) => ({ url: `${siteUrl}${path}/` }));
 }

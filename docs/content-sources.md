@@ -1,5 +1,17 @@
 # Portfolio content sources
 
+## Redesign and content refresh — December 27, 2026
+
+This section supersedes the older entries below wherever they differ.
+
+- Nine own products are on the App Store: HOLLOW, Freely, AFTERSELF, Kliniq by Brothers Lab, Shadow Cat, Snake Reflex, PupWhistle, Tap Dodge and Aether Lexicon. Freedom Player is now Freely, and ClinicFlow is now Kliniq; their old addresses redirect.
+- HOLLOW II: The Unlit Choir is shown as Coming next. Test builds and private test links are never published here. Its support and privacy pages are `/hollow2/support/` and `/hollow2/privacy/`.
+- HOLLOW II pictures are frames of the game itself. Freely, Snake Reflex, PupWhistle, Tap Dodge and Aether Lexicon pictures were captured in the iPhone simulator from the current source. Snake Reflex was played by a script, with the test ad banner removed for the picture.
+- Kliniq pictures show its built-in demo with sample data, never a customer's records.
+- ASHVEIL's cover is the painting used on the game's own title screen.
+- All pictures live in `public/media/<project>/` as WebP.
+- Vocabio LV stays out of the portfolio, as recorded below.
+
 ## AFTERSELF addition — October 15, 2026
 
 - Identified the recent game from the owner's `Publish Echo Run to App Store` chat and the local `afterself` project. Its submitted product name is AFTERSELF.

@@ -1,51 +1,57 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geologica } from "next/font/google";
 import "./globals.css";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import { asset, siteUrl } from "@/data/site";
+
+const face = Geologica({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--face",
+});
+const title = "AK Studio: games and apps by Artem Kolesnikov";
+const description =
+  "The independent studio behind HOLLOW, Freely, AFTERSELF, Shadow Cat, Kliniq and more. Nine titles on the App Store.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: {
-    default: "AK Studio — Thoughtful apps. Memorable play.",
-    template: "%s — AK Studio",
-  },
-  description:
-    "Independent developer Artem Kolesnikov creates thoughtful mobile apps, original games and practical digital products. Explore the work and start a collaboration.",
+  title: { default: title, template: "%s | AK Studio" },
+  description,
   alternates: { canonical: `${siteUrl}/` },
   openGraph: {
-    title: "AK Studio — Thoughtful apps. Memorable play.",
-    description:
-      "Mobile apps, original games and product development by Artem Kolesnikov.",
+    title,
+    description,
     siteName: "AK Studio",
     type: "website",
     url: siteUrl,
     images: [
       {
-        url: `${siteUrl}/projects/hollow-cover.jpg`,
-        width: 1800,
-        height: 581,
-        alt: "HOLLOW, an original game by AK Studio",
+        url: `${siteUrl}/media/share.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "AK Studio, with a scene from HOLLOW II",
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "AK Studio — Thoughtful apps. Memorable play.",
-  },
+  twitter: { card: "summary_large_image", title, description },
   icons: { icon: asset("/favicon.svg") },
 };
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body id="top">
-        <a className="skip-link" href="#main-content">
+    <html lang="en" className={face.variable}>
+      <body>
+        <a className="skip" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main-content">{children}</main>
-        <SiteFooter />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

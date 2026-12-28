@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Legal } from "@/components/legal";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -48,41 +49,25 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="section-space privacy-page">
-      <div className="container-shell">
-        <div className="privacy-inner">
-          <div className="max-w-3xl">
-            <p className="eyebrow">AK Studio Policy</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-              Privacy Policy
-            </h1>
-            <p className="mt-6 text-base leading-8 text-slate-300">
-              This is the general privacy policy for AK Studio mobile apps and
-              games. Individual apps may differ slightly depending on their
-              features, but this page describes the standard approach used
-              across AK Studio products.
-            </p>
-          </div>
-
-          <p className="mt-8">
-            <Link className="text-link" href="/hollow/privacy">
-              HOLLOW: The Last Echo — app-specific policy ↗
-            </Link>
+    <Legal
+      title="Privacy Policy"
+      about="AK Studio"
+      sections={sections}
+      lead={
+        <>
+          <p>
+            This is the general privacy policy for AK Studio mobile apps and
+            games. Individual apps may differ slightly depending on their
+            features, but this page describes the standard approach used across
+            AK Studio products.
           </p>
-          <div className="mt-12 space-y-6">
-            {sections.map((section) => (
-              <section key={section.title} className="privacy-section">
-                <h2 className="text-xl font-semibold text-white">
-                  {section.title}
-                </h2>
-                <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-                  {section.body}
-                </p>
-              </section>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+          <p>
+            Some games have their own policy:{" "}
+            <Link href="/hollow2/privacy/">HOLLOW II: The Unlit Choir</Link>{" "}
+            and <Link href="/hollow/privacy/">HOLLOW: The Last Echo</Link>.
+          </p>
+        </>
+      }
+    />
   );
 }
